@@ -1,0 +1,813 @@
+openapi: 3.1.0
+info:
+  title: 混水摸魚品牌官網 API
+  description: 品牌官網後端 API，提供內容管理與聯絡表單服務
+  version: 1.0.0
+  contact:
+    name: 混水摸魚團隊
+    email: contact@example.com
+
+servers:
+  - url: http://localhost:8000/api/v1
+    description: 開發環境
+  - url: https://api.example.com/v1
+    description: 生產環境
+
+tags:
+  - name: Services
+    description: 服務項目
+  - name: Portfolio
+    description: 作品案例
+  - name: Blog
+    description: 部落格文章
+  - name: Videos
+    description: YouTube 影片
+  - name: Team
+    description: 團隊資訊
+  - name: Projects
+    description: Side Projects
+  - name: Process
+    description: 接案流程
+  - name: Contact
+    description: 聯絡表單
+
+paths:
+  /services:
+    get:
+      tags:
+        - Services
+      summary: 取得所有服務項目
+      operationId: getServices
+      responses:
+        '200':
+          description: 成功取得服務列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServicesResponse'
+
+  /portfolio:
+    get:
+      tags:
+        - Portfolio
+      summary: 取得作品案例列表
+      operationId: getPortfolioList
+      parameters:
+        - name: featured
+          in: query
+          schema:
+            type: boolean
+          description: 只顯示精選作品
+      responses:
+        '200':
+          description: 成功取得作品列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PortfolioListResponse'
+
+  /portfolio/{id}:
+    get:
+      tags:
+        - Portfolio
+      summary: 取得單一作品詳情
+      operationId: getPortfolioById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: 作品 ID（slug）
+      responses:
+        '200':
+          description: 成功取得作品詳情
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PortfolioResponse'
+        '404':
+          description: 作品不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /blog:
+    get:
+      tags:
+        - Blog
+      summary: 取得部落格文章列表
+      operationId: getBlogPosts
+      parameters:
+        - name: category
+          in: query
+          schema:
+            $ref: '#/components/schemas/BlogCategory'
+          description: 篩選文章分類
+        - name: tag
+          in: query
+          schema:
+            type: string
+          description: 篩選標籤
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+          description: 頁碼
+        - name: page_size
+          in: query
+          schema:
+            type: integer
+            default: 10
+            minimum: 1
+            maximum: 50
+          description: 每頁數量
+      responses:
+        '200':
+          description: 成功取得文章列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BlogPostListResponse'
+
+  /blog/{id}:
+    get:
+      tags:
+        - Blog
+      summary: 取得單一文章內容
+      operationId: getBlogPostById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: 文章 ID（slug）
+      responses:
+        '200':
+          description: 成功取得文章內容
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BlogPostResponse'
+        '404':
+          description: 文章不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /blog/categories:
+    get:
+      tags:
+        - Blog
+      summary: 取得所有文章分類
+      operationId: getBlogCategories
+      responses:
+        '200':
+          description: 成功取得分類列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoriesResponse'
+
+  /blog/tags:
+    get:
+      tags:
+        - Blog
+      summary: 取得所有文章標籤
+      operationId: getBlogTags
+      responses:
+        '200':
+          description: 成功取得標籤列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TagsResponse'
+
+  /videos:
+    get:
+      tags:
+        - Videos
+      summary: 取得 YouTube 影片列表
+      operationId: getVideos
+      responses:
+        '200':
+          description: 成功取得影片列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VideosResponse'
+
+  /team:
+    get:
+      tags:
+        - Team
+      summary: 取得團隊成員資訊
+      operationId: getTeamMembers
+      responses:
+        '200':
+          description: 成功取得團隊資訊
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TeamResponse'
+
+  /projects:
+    get:
+      tags:
+        - Projects
+      summary: 取得 Side Projects 列表
+      operationId: getSideProjects
+      responses:
+        '200':
+          description: 成功取得專案列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectsResponse'
+
+  /process:
+    get:
+      tags:
+        - Process
+      summary: 取得接案流程與報價資訊
+      operationId: getProcess
+      responses:
+        '200':
+          description: 成功取得流程資訊
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProcessResponse'
+
+  /contact:
+    post:
+      tags:
+        - Contact
+      summary: 提交聯絡表單
+      operationId: submitContact
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContactSubmission'
+      responses:
+        '200':
+          description: 表單提交成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContactResponse'
+        '422':
+          description: 驗證錯誤
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+components:
+  schemas:
+    # Enums
+    BlogCategory:
+      type: string
+      enum:
+        - sdd
+        - product
+      description: 文章分類
+
+    ProjectStatus:
+      type: string
+      enum:
+        - active
+        - completed
+        - archived
+      description: 專案狀態
+
+    MediaType:
+      type: string
+      enum:
+        - image
+        - video
+        - link
+      description: 媒體類型
+
+    # Core Models
+    Service:
+      type: object
+      required:
+        - id
+        - name
+        - description
+        - useCases
+        - valueProposition
+        - icon
+      properties:
+        id:
+          type: string
+          example: web-development
+        name:
+          type: string
+          maxLength: 50
+          example: 網站製作
+        description:
+          type: string
+          minLength: 10
+          maxLength: 500
+        useCases:
+          type: array
+          items:
+            type: string
+          minItems: 1
+        valueProposition:
+          type: string
+          minLength: 10
+          maxLength: 300
+        icon:
+          type: string
+        order:
+          type: integer
+          minimum: 0
+          default: 0
+
+    PortfolioMedia:
+      type: object
+      required:
+        - type
+        - url
+      properties:
+        type:
+          $ref: '#/components/schemas/MediaType'
+        url:
+          type: string
+        alt:
+          type: string
+        thumbnail:
+          type: string
+
+    Portfolio:
+      type: object
+      required:
+        - id
+        - title
+        - description
+        - challenge
+        - solution
+        - outcome
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+          maxLength: 100
+        client:
+          type: string
+          maxLength: 100
+        description:
+          type: string
+          minLength: 10
+          maxLength: 1000
+        challenge:
+          type: string
+        solution:
+          type: string
+        outcome:
+          type: string
+        technologies:
+          type: array
+          items:
+            type: string
+          default: []
+        media:
+          type: array
+          items:
+            $ref: '#/components/schemas/PortfolioMedia'
+          default: []
+        projectUrl:
+          type: string
+          format: uri
+        dateCompleted:
+          type: string
+          format: date
+        featured:
+          type: boolean
+          default: false
+        order:
+          type: integer
+          minimum: 0
+          default: 0
+
+    BlogPostSummary:
+      type: object
+      required:
+        - id
+        - title
+        - excerpt
+        - author
+        - category
+        - publishedAt
+        - readingTime
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+          maxLength: 200
+        excerpt:
+          type: string
+          minLength: 10
+          maxLength: 500
+        author:
+          type: string
+        category:
+          $ref: '#/components/schemas/BlogCategory'
+        tags:
+          type: array
+          items:
+            type: string
+          default: []
+        publishedAt:
+          type: string
+          format: date
+        coverImage:
+          type: string
+        readingTime:
+          type: integer
+          minimum: 1
+
+    BlogPost:
+      allOf:
+        - $ref: '#/components/schemas/BlogPostSummary'
+        - type: object
+          required:
+            - content
+          properties:
+            content:
+              type: string
+              description: Markdown 內容
+            updatedAt:
+              type: string
+              format: date
+
+    Video:
+      type: object
+      required:
+        - id
+        - title
+        - description
+        - thumbnail
+      properties:
+        id:
+          type: string
+          description: YouTube 影片 ID
+        title:
+          type: string
+          maxLength: 200
+        description:
+          type: string
+          maxLength: 1000
+        thumbnail:
+          type: string
+        duration:
+          type: string
+        publishedAt:
+          type: string
+          format: date
+        order:
+          type: integer
+          minimum: 0
+          default: 0
+
+    SocialLinks:
+      type: object
+      properties:
+        github:
+          type: string
+          format: uri
+        linkedin:
+          type: string
+          format: uri
+        twitter:
+          type: string
+          format: uri
+        website:
+          type: string
+          format: uri
+
+    TeamMember:
+      type: object
+      required:
+        - id
+        - name
+        - role
+        - specialties
+        - bio
+        - avatar
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+          maxLength: 50
+        role:
+          type: string
+          maxLength: 100
+        specialties:
+          type: array
+          items:
+            type: string
+          minItems: 1
+        bio:
+          type: string
+          minLength: 10
+          maxLength: 500
+        avatar:
+          type: string
+        socialLinks:
+          $ref: '#/components/schemas/SocialLinks'
+        order:
+          type: integer
+          minimum: 0
+          default: 0
+
+    SideProject:
+      type: object
+      required:
+        - id
+        - name
+        - description
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+          maxLength: 100
+        description:
+          type: string
+          minLength: 10
+          maxLength: 500
+        url:
+          type: string
+          format: uri
+        githubUrl:
+          type: string
+          format: uri
+        status:
+          $ref: '#/components/schemas/ProjectStatus'
+        technologies:
+          type: array
+          items:
+            type: string
+          default: []
+        thumbnail:
+          type: string
+        order:
+          type: integer
+          minimum: 0
+          default: 0
+
+    ProcessStep:
+      type: object
+      required:
+        - id
+        - title
+        - description
+        - icon
+        - order
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+          maxLength: 50
+        description:
+          type: string
+          minLength: 10
+          maxLength: 500
+        icon:
+          type: string
+        order:
+          type: integer
+          minimum: 0
+
+    PricingInfo:
+      type: object
+      required:
+        - serviceType
+        - priceRange
+        - unit
+      properties:
+        serviceType:
+          type: string
+        priceRange:
+          type: string
+        unit:
+          type: string
+        notes:
+          type: string
+
+    ContactSubmission:
+      type: object
+      required:
+        - name
+        - email
+        - message
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        email:
+          type: string
+          format: email
+        company:
+          type: string
+          maxLength: 100
+        message:
+          type: string
+          minLength: 10
+          maxLength: 5000
+
+    # Response Models
+    ServicesResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Service'
+
+    PortfolioListResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Portfolio'
+
+    PortfolioResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        data:
+          $ref: '#/components/schemas/Portfolio'
+
+    BlogPostListResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        data:
+          type: object
+          properties:
+            items:
+              type: array
+              items:
+                $ref: '#/components/schemas/BlogPostSummary'
+            total:
+              type: integer
+            page:
+              type: integer
+            pageSize:
+              type: integer
+            totalPages:
+              type: integer
+
+    BlogPostResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        data:
+          $ref: '#/components/schemas/BlogPost'
+
+    CategoriesResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        data:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                $ref: '#/components/schemas/BlogCategory'
+              name:
+                type: string
+              count:
+                type: integer
+
+    TagsResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        data:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              count:
+                type: integer
+
+    VideosResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Video'
+
+    TeamResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        data:
+          type: object
+          properties:
+            story:
+              type: string
+              description: 品牌故事
+            members:
+              type: array
+              items:
+                $ref: '#/components/schemas/TeamMember'
+
+    ProjectsResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/SideProject'
+
+    ProcessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        data:
+          type: object
+          properties:
+            steps:
+              type: array
+              items:
+                $ref: '#/components/schemas/ProcessStep'
+            pricing:
+              type: array
+              items:
+                $ref: '#/components/schemas/PricingInfo'
+
+    ContactResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+          example: 感謝您的聯繫，我們會盡快回覆您
+
+    ErrorResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        error:
+          type: string
+
+    ValidationErrorResponse:
+      type: object
+      properties:
+        detail:
+          type: array
+          items:
+            type: object
+            properties:
+              loc:
+                type: array
+                items:
+                  oneOf:
+                    - type: string
+                    - type: integer
+              msg:
+                type: string
+              type:
+                type: string
