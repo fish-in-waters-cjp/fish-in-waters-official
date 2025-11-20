@@ -71,11 +71,11 @@
 
 ### 任務
 
-- [ ] T028 [US1] 建立服務資料 JSON 檔案 in backend/content/data/services.json
-- [ ] T029 [US1] 實作服務 API 端點 GET /api/v1/services in backend/src/api/services.py
-- [ ] T030 [P] [US1] 建立服務卡片元件 ServiceCard in frontend/src/components/sections/ServiceCard.vue
-- [ ] T031 [US1] 建立服務介紹頁面 ServicesPage in frontend/src/pages/ServicesPage.vue
-- [ ] T032 [US1] 在首頁 HomePage 加入服務摘要區塊 in frontend/src/pages/HomePage.vue
+- [x] T028 [US1] 建立服務資料 JSON 檔案 in backend/content/data/services.json
+- [x] T029 [US1] 實作服務 API 端點 GET /api/v1/services in backend/src/api/services.py
+- [x] T030 [P] [US1] 建立服務卡片元件 ServiceCard in frontend/src/components/sections/ServiceCard.vue
+- [x] T031 [US1] 建立服務介紹頁面 ServicesPage in frontend/src/pages/ServicesPage.vue
+- [x] T032 [US1] 在首頁 HomePage 加入服務摘要區塊 in frontend/src/pages/HomePage.vue
 
 ---
 
