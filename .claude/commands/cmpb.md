@@ -1,1 +1,3 @@
-check staged changes and write commit message and push commit to branch
+1. check staged changes
+2. write commit message
+3. commit
