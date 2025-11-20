@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: theme('colors.ocean.500');
+    --color-primary-dark: theme('colors.ocean.400');
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-white text-deep-900 dark:bg-deep-900 dark:text-deep-100;
+    @apply transition-colors duration-200;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-6 py-3 bg-ocean-500 text-white rounded-lg;
+    @apply hover:bg-ocean-600 dark:bg-ocean-400 dark:hover:bg-ocean-500;
+    @apply transition-colors duration-200;
+    @apply focus:outline-none focus:ring-2 focus:ring-ocean-500 focus:ring-offset-2;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 border-2 border-ocean-500 text-ocean-500 rounded-lg;
+    @apply hover:bg-ocean-50 dark:border-ocean-400 dark:text-ocean-400;
+    @apply dark:hover:bg-deep-800;
+    @apply transition-colors duration-200;
+  }
+
+  .card {
+    @apply bg-white dark:bg-deep-800 rounded-xl shadow-lg;
+    @apply border border-deep-200 dark:border-deep-700;
+  }
+
+  .link {
+    @apply text-ocean-500 dark:text-ocean-400;
+    @apply hover:text-ocean-600 dark:hover:text-ocean-300;
+    @apply underline-offset-2 hover:underline;
+    @apply transition-colors duration-200;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-ocean-500 to-ocean-700;
+    @apply dark:from-ocean-400 dark:to-ocean-600;
+    @apply bg-clip-text text-transparent;
+  }
+}
