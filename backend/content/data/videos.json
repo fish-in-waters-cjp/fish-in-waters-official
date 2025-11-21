@@ -1,0 +1,76 @@
+{
+  "videos": [
+    {
+      "id": "vue-intro",
+      "title": "Vue 3 Composition API 入門教學",
+      "description": "從零開始學習 Vue 3 的 Composition API，了解如何使用 ref、reactive 和 computed 等核心功能。",
+      "youtubeId": "dQw4w9WgXcQ",
+      "duration": "15:30",
+      "publishedAt": "2024-01-15",
+      "category": "frontend",
+      "tags": ["Vue", "JavaScript", "Frontend"],
+      "thumbnail": "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+      "order": 1
+    },
+    {
+      "id": "fastapi-tutorial",
+      "title": "FastAPI 快速開發 RESTful API",
+      "description": "學習如何使用 FastAPI 快速建立高效能的 RESTful API，包含自動文件生成和資料驗證。",
+      "youtubeId": "dQw4w9WgXcQ",
+      "duration": "20:45",
+      "publishedAt": "2024-02-01",
+      "category": "backend",
+      "tags": ["Python", "FastAPI", "Backend", "API"],
+      "thumbnail": "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+      "order": 2
+    },
+    {
+      "id": "tailwind-css",
+      "title": "TailwindCSS 實用技巧分享",
+      "description": "分享 TailwindCSS 的實用技巧，包含如何自訂主題、使用 @apply 和建立可重複使用的元件。",
+      "youtubeId": "dQw4w9WgXcQ",
+      "duration": "12:15",
+      "publishedAt": "2024-02-15",
+      "category": "frontend",
+      "tags": ["CSS", "TailwindCSS", "Design"],
+      "thumbnail": "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+      "order": 3
+    },
+    {
+      "id": "ai-chatbot",
+      "title": "打造 AI 聊天機器人",
+      "description": "使用 OpenAI GPT-4 API 打造智慧聊天機器人，實作上下文記憶與對話管理功能。",
+      "youtubeId": "dQw4w9WgXcQ",
+      "duration": "25:00",
+      "publishedAt": "2024-03-01",
+      "category": "ai",
+      "tags": ["AI", "ChatGPT", "Python", "OpenAI"],
+      "thumbnail": "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+      "order": 4
+    },
+    {
+      "id": "workflow-automation",
+      "title": "Python 工作流程自動化",
+      "description": "學習如何使用 Python 自動化日常工作流程，包含檔案處理、資料擷取和自動化測試。",
+      "youtubeId": "dQw4w9WgXcQ",
+      "duration": "18:30",
+      "publishedAt": "2024-03-15",
+      "category": "automation",
+      "tags": ["Python", "Automation", "Workflow"],
+      "thumbnail": "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+      "order": 5
+    },
+    {
+      "id": "docker-basics",
+      "title": "Docker 容器化部署實戰",
+      "description": "從基礎到實戰，學習如何使用 Docker 容器化應用程式並部署到雲端平台。",
+      "youtubeId": "dQw4w9WgXcQ",
+      "duration": "22:00",
+      "publishedAt": "2024-04-01",
+      "category": "devops",
+      "tags": ["Docker", "DevOps", "Deployment"],
+      "thumbnail": "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+      "order": 6
+    }
+  ]
+}

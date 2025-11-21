@@ -144,11 +144,11 @@
 
 ### 任務
 
-- [ ] T049 [US5] 建立影片資料 JSON 檔案 in backend/content/data/videos.json
-- [ ] T050 [US5] 實作影片 API 端點 GET /api/v1/videos in backend/src/api/videos.py
-- [ ] T051 [P] [US5] 建立影片卡片元件 VideoCard（含延遲載入）in frontend/src/components/sections/VideoCard.vue
-- [ ] T052 [P] [US5] 建立 YouTube 播放器元件 YouTubePlayer in frontend/src/components/sections/YouTubePlayer.vue
-- [ ] T053 [US5] 建立影片頁面 VideosPage in frontend/src/pages/VideosPage.vue
+- [x] T049 [US5] 建立影片資料 JSON 檔案 in backend/content/data/videos.json
+- [x] T050 [US5] 實作影片 API 端點 GET /api/v1/videos in backend/src/api/videos.py
+- [x] T051 [P] [US5] 建立影片卡片元件 VideoCard（含延遲載入）in frontend/src/components/sections/VideoCard.vue
+- [x] T052 [P] [US5] 建立 YouTube 播放器元件 YouTubePlayer in frontend/src/components/sections/YouTubePlayer.vue
+- [x] T053 [US5] 建立影片頁面 VideosPage in frontend/src/pages/VideosPage.vue
 
 ---
 
