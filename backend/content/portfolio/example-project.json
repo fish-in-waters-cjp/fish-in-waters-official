@@ -1,0 +1,31 @@
+{
+  "id": "example-project",
+  "title": "企業官網重構專案",
+  "category": "網站開發",
+  "description": "為某企業重新設計並開發響應式官方網站，提升使用者體驗與品牌形象",
+  "client": "範例企業股份有限公司",
+  "year": 2024,
+  "technologies": ["Vue 3", "TypeScript", "TailwindCSS", "FastAPI", "PostgreSQL"],
+  "highlights": [
+    "完整的響應式設計，支援各種裝置",
+    "整合內容管理系統，方便客戶自行更新內容",
+    "優化 SEO 設定，提升搜尋引擎排名",
+    "實作深色模式，提升使用者體驗",
+    "使用 CDN 加速圖片載入，提升網站效能"
+  ],
+  "challenges": "客戶原有系統複雜且缺乏文件，需要在有限時間內完成遷移",
+  "solutions": "採用漸進式遷移策略，優先實作核心功能，並建立完整的 API 文件",
+  "results": "網站載入速度提升 60%，使用者停留時間增加 40%，跳出率降低 25%",
+  "images": [
+    "/images/portfolio/example-project/hero.jpg",
+    "/images/portfolio/example-project/screenshot-1.jpg",
+    "/images/portfolio/example-project/screenshot-2.jpg"
+  ],
+  "thumbnail": "/images/portfolio/example-project/thumbnail.jpg",
+  "featured": true,
+  "testimonial": {
+    "quote": "混水摸魚團隊的專業度與效率讓我們印象深刻，新網站上線後獲得許多正面迴響。",
+    "author": "王小明",
+    "position": "行銷總監"
+  }
+}

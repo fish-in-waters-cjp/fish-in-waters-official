@@ -1,0 +1,31 @@
+{
+  "id": "ai-chatbot",
+  "title": "AI 客服聊天機器人",
+  "category": "AI 解決方案",
+  "description": "為電商平台開發智慧客服系統，支援自然語言處理與多輪對話",
+  "client": "某電商平台",
+  "year": 2024,
+  "technologies": ["Python", "OpenAI GPT-4", "FastAPI", "Redis", "WebSocket"],
+  "highlights": [
+    "整合 GPT-4 提供智慧對話功能",
+    "支援多輪對話記憶與上下文理解",
+    "即時回應，平均回應時間少於 1 秒",
+    "可處理常見問題並自動轉接人工客服",
+    "提供對話分析儀表板，協助優化客服品質"
+  ],
+  "challenges": "需要平衡 AI 回應品質與成本控制，同時確保使用者隱私",
+  "solutions": "實作智慧快取機制降低 API 呼叫成本，並建立嚴格的資料處理規範",
+  "results": "客服回應速度提升 80%，人工客服工作量減少 50%，客戶滿意度提升 35%",
+  "images": [
+    "/images/portfolio/ai-chatbot/hero.jpg",
+    "/images/portfolio/ai-chatbot/screenshot-1.jpg",
+    "/images/portfolio/ai-chatbot/dashboard.jpg"
+  ],
+  "thumbnail": "/images/portfolio/ai-chatbot/thumbnail.jpg",
+  "featured": true,
+  "testimonial": {
+    "quote": "AI 客服系統大幅提升了我們的服務效率，客戶反應非常正面。",
+    "author": "李小華",
+    "position": "客服部經理"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "workflow-automation",
+  "title": "企業流程自動化系統",
+  "category": "自動化",
+  "description": "為製造業客戶建立自動化工作流程，整合 ERP、CRM 與第三方服務",
+  "client": "某製造業公司",
+  "year": 2023,
+  "technologies": ["Python", "Celery", "RabbitMQ", "Docker", "PostgreSQL", "REST API"],
+  "highlights": [
+    "自動化訂單處理流程，從接單到出貨",
+    "整合多個系統，消除重複資料輸入",
+    "提供即時通知與異常警報",
+    "可視化流程監控儀表板",
+    "支援自訂工作流程規則"
+  ],
+  "challenges": "客戶使用多個老舊系統，缺乏標準化 API 介面",
+  "solutions": "開發適配器層連接各系統，並建立統一的資料格式與錯誤處理機制",
+  "results": "訂單處理時間減少 70%，人為錯誤降低 90%，每年節省人力成本超過 200 萬",
+  "images": [
+    "/images/portfolio/workflow-automation/hero.jpg",
+    "/images/portfolio/workflow-automation/flowchart.jpg",
+    "/images/portfolio/workflow-automation/dashboard.jpg"
+  ],
+  "thumbnail": "/images/portfolio/workflow-automation/thumbnail.jpg",
+  "featured": false,
+  "testimonial": {
+    "quote": "自動化系統讓我們的作業效率大幅提升，投資報酬率超乎預期。",
+    "author": "張大明",
+    "position": "資訊部主管"
+  }
+}

@@ -89,12 +89,12 @@
 
 ### 任務
 
-- [ ] T033 [US2] 建立作品案例範例資料 in backend/content/portfolio/example-project.json
-- [ ] T034 [US2] 實作作品 API 端點 GET /api/v1/portfolio, GET /api/v1/portfolio/{id} in backend/src/api/portfolio.py
-- [ ] T035 [P] [US2] 建立作品卡片元件 PortfolioCard in frontend/src/components/sections/PortfolioCard.vue
-- [ ] T036 [P] [US2] 建立作品詳情元件 PortfolioDetail in frontend/src/components/sections/PortfolioDetail.vue
-- [ ] T037 [US2] 建立作品列表頁面 PortfolioPage in frontend/src/pages/PortfolioPage.vue
-- [ ] T038 [US2] 建立作品詳情頁面路由與元件 PortfolioDetailPage in frontend/src/pages/PortfolioDetailPage.vue
+- [x] T033 [US2] 建立作品案例範例資料 in backend/content/portfolio/example-project.json
+- [x] T034 [US2] 實作作品 API 端點 GET /api/v1/portfolio, GET /api/v1/portfolio/{id} in backend/src/api/portfolio.py
+- [x] T035 [P] [US2] 建立作品卡片元件 PortfolioCard in frontend/src/components/sections/PortfolioCard.vue
+- [x] T036 [P] [US2] 建立作品詳情元件 PortfolioDetail in frontend/src/components/sections/PortfolioDetail.vue
+- [x] T037 [US2] 建立作品列表頁面 PortfolioPage in frontend/src/pages/PortfolioPage.vue
+- [x] T038 [US2] 建立作品詳情頁面路由與元件 PortfolioDetailPage in frontend/src/pages/PortfolioDetailPage.vue
 
 ---
 
@@ -108,11 +108,11 @@
 
 ### 任務
 
-- [ ] T039 [US3] 建立接案流程與報價資料 in backend/content/data/process.json
-- [ ] T040 [US3] 實作流程 API 端點 GET /api/v1/process in backend/src/api/process.py
-- [ ] T041 [P] [US3] 建立流程步驟元件 ProcessStep in frontend/src/components/sections/ProcessStep.vue
-- [ ] T042 [P] [US3] 建立報價資訊元件 PricingCard in frontend/src/components/sections/PricingCard.vue
-- [ ] T043 [US3] 建立接案流程頁面 ProcessPage in frontend/src/pages/ProcessPage.vue
+- [x] T039 [US3] 建立接案流程與報價資料 in backend/content/data/process.json
+- [x] T040 [US3] 實作流程 API 端點 GET /api/v1/process in backend/src/api/process.py
+- [x] T041 [P] [US3] 建立流程步驟元件 ProcessStep in frontend/src/components/sections/ProcessStep.vue
+- [x] T042 [P] [US3] 建立報價資訊元件 PricingCard in frontend/src/components/sections/PricingCard.vue
+- [x] T043 [US3] 建立接案流程頁面 ProcessPage in frontend/src/pages/ProcessPage.vue
 
 ---
 
@@ -126,11 +126,11 @@
 
 ### 任務
 
-- [ ] T044 [US4] 建立電子郵件服務 in backend/src/services/email.py
-- [ ] T045 [US4] 實作聯絡表單 API 端點 POST /api/v1/contact in backend/src/api/contact.py
-- [ ] T046 [P] [US4] 建立表單元件 ContactForm in frontend/src/components/sections/ContactForm.vue
-- [ ] T047 [US4] 建立聯絡頁面 ContactPage in frontend/src/pages/ContactPage.vue
-- [ ] T048 [US4] 實作表單驗證與錯誤處理 in frontend/src/components/sections/ContactForm.vue
+- [x] T044 [US4] 建立電子郵件服務 in backend/src/services/email.py
+- [x] T045 [US4] 實作聯絡表單 API 端點 POST /api/v1/contact in backend/src/api/contact.py
+- [x] T046 [P] [US4] 建立表單元件 ContactForm in frontend/src/components/sections/ContactForm.vue
+- [x] T047 [US4] 建立聯絡頁面 ContactPage in frontend/src/pages/ContactPage.vue
+- [x] T048 [US4] 實作表單驗證與錯誤處理 in frontend/src/components/sections/ContactForm.vue
 
 ---
 

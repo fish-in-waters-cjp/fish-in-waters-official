@@ -32,13 +32,15 @@ async def health_check() -> dict[str, str]:
 
 
 # API routes
-from .api import services
+from .api import contact, portfolio, process, services
 
 app.include_router(services.router, prefix="/api/v1")
+app.include_router(portfolio.router, prefix="/api/v1")
+app.include_router(process.router, prefix="/api/v1")
+app.include_router(contact.router, prefix="/api/v1")
 
 # Additional routes will be added here
-# from .api import portfolio, blog, videos, team, projects, process, contact
-# app.include_router(portfolio.router, prefix="/api/v1")
+# from .api import blog, videos, team, projects
 # app.include_router(blog.router, prefix="/api/v1")
 # app.include_router(videos.router, prefix="/api/v1")
 # app.include_router(team.router, prefix="/api/v1")
