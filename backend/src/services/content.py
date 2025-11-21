@@ -1,6 +1,7 @@
 """Content loading service for JSON and Markdown files."""
 
 import json
+import time
 from datetime import timedelta
 from functools import lru_cache
 from pathlib import Path
@@ -33,6 +34,20 @@ class ContentService:
         self._cache: dict[str, tuple[Any, float]] = {}
         self._cache_ttl = timedelta(minutes=5).total_seconds()
 
+    def _get_cached(self, cache_key: str) -> Any | None:
+        """Get value from cache if not expired."""
+        if cache_key in self._cache:
+            value, timestamp = self._cache[cache_key]
+            if time.time() - timestamp < self._cache_ttl:
+                return value
+            # Cache expired, remove it
+            del self._cache[cache_key]
+        return None
+
+    def _set_cache(self, cache_key: str, value: Any) -> None:
+        """Set value in cache with current timestamp."""
+        self._cache[cache_key] = (value, time.time())
+
     def _load_json(self, path: Path) -> Any:
         """Load JSON file."""
         if not path.exists():
@@ -53,11 +68,19 @@ class ContentService:
     # Services
     def get_services(self) -> list[Service]:
         """Get all services."""
+        cache_key = "services"
+        cached = self._get_cached(cache_key)
+        if cached is not None:
+            return cached
+
         data = self._load_json(self.content_dir / "data" / "services.json")
         if not data:
             return []
         services = [Service(**s) for s in data.get("services", [])]
-        return sorted(services, key=lambda s: s.order)
+        result = sorted(services, key=lambda s: s.order)
+
+        self._set_cache(cache_key, result)
+        return result
 
     # Portfolio
     def get_portfolio_list(self, featured_only: bool = False) -> list[Portfolio]:
@@ -166,15 +189,28 @@ class ContentService:
     # Videos
     def get_videos(self) -> list[Video]:
         """Get all videos."""
+        cache_key = "videos"
+        cached = self._get_cached(cache_key)
+        if cached is not None:
+            return cached
+
         data = self._load_json(self.content_dir / "data" / "videos.json")
         if not data:
             return []
         videos = [Video(**v) for v in data.get("videos", [])]
-        return sorted(videos, key=lambda v: v.order)
+        result = sorted(videos, key=lambda v: v.order)
+
+        self._set_cache(cache_key, result)
+        return result
 
     # Team
     def get_team(self) -> dict[str, Any]:
         """Get team info with members."""
+        cache_key = "team"
+        cached = self._get_cached(cache_key)
+        if cached is not None:
+            return cached
+
         data = self._load_json(self.content_dir / "data" / "team.json")
         if not data:
             return {"story": "", "members": []}
@@ -182,23 +218,39 @@ class ContentService:
         members = [TeamMember(**m) for m in data.get("members", [])]
         members.sort(key=lambda m: m.order)
 
-        return {
+        result = {
             "story": data.get("story", ""),
             "members": members,
         }
 
+        self._set_cache(cache_key, result)
+        return result
+
     # Side Projects
     def get_projects(self) -> list[SideProject]:
         """Get all side projects."""
+        cache_key = "projects"
+        cached = self._get_cached(cache_key)
+        if cached is not None:
+            return cached
+
         data = self._load_json(self.content_dir / "data" / "projects.json")
         if not data:
             return []
         projects = [SideProject(**p) for p in data.get("projects", [])]
-        return sorted(projects, key=lambda p: p.order)
+        result = sorted(projects, key=lambda p: p.order)
+
+        self._set_cache(cache_key, result)
+        return result
 
     # Process
     def get_process(self) -> dict[str, Any]:
         """Get process steps and pricing info."""
+        cache_key = "process"
+        cached = self._get_cached(cache_key)
+        if cached is not None:
+            return cached
+
         data = self._load_json(self.content_dir / "data" / "process.json")
         if not data:
             return {"steps": [], "pricing": []}
@@ -208,10 +260,13 @@ class ContentService:
 
         pricing = [PricingInfo(**p) for p in data.get("pricing", [])]
 
-        return {
+        result = {
             "steps": steps,
             "pricing": pricing,
         }
+
+        self._set_cache(cache_key, result)
+        return result
 
 
 @lru_cache

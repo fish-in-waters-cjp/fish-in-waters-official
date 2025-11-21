@@ -233,15 +233,15 @@ SEO 最佳化、無障礙改善、效能優化、文件更新。
 
 ### 任務
 
-- [ ] T076 實作 SEO meta tags 與 Open Graph in frontend/src/App.vue
-- [ ] T077 建立 sitemap.xml 生成腳本 in frontend/
-- [ ] T078 實作 WCAG 2.1 AA 色彩對比檢查與修正 in frontend/tailwind.config.js
-- [ ] T079 實作圖片 lazy loading 與 WebP 支援 in frontend/src/components/
-- [ ] T080 實作 API 回應快取 in backend/src/services/content.py
-- [ ] T081 [P] 建立空狀態元件（作品、文章無內容時）in frontend/src/components/common/EmptyState.vue
-- [ ] T082 [P] 建立載入狀態元件 in frontend/src/components/common/LoadingSpinner.vue
-- [ ] T083 建立錯誤邊界元件 in frontend/src/components/common/ErrorBoundary.vue
-- [ ] T084 更新 README.md 與部署文件
+- [x] T076 實作 SEO meta tags 與 Open Graph in frontend/src/App.vue
+- [x] T077 建立 sitemap.xml 生成腳本 in frontend/
+- [x] T078 實作 WCAG 2.1 AA 色彩對比檢查與修正 in frontend/tailwind.config.js
+- [x] T079 實作圖片 lazy loading 與 WebP 支援 in frontend/src/components/
+- [x] T080 實作 API 回應快取 in backend/src/services/content.py
+- [x] T081 [P] 建立空狀態元件（作品、文章無內容時）in frontend/src/components/common/EmptyState.vue
+- [x] T082 [P] 建立載入狀態元件 in frontend/src/components/common/LoadingSpinner.vue
+- [x] T083 建立錯誤邊界元件 in frontend/src/components/common/ErrorBoundary.vue
+- [x] T084 更新 README.md 與部署文件
 
 ---
 

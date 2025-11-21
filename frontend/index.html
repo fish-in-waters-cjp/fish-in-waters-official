@@ -6,6 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>混水摸魚 - 技術服務品牌</title>
     <meta name="description" content="混水摸魚 - 三位工程師合力創建的技術服務品牌，提供網站製作、AI、自動化等服務" />
+
+    <!-- Theme initialization to prevent flash -->
+    <script>
+      (function() {
+        const stored = localStorage.getItem('theme')
+        const theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        document.documentElement.classList.toggle('dark', theme === 'dark')
+      })()
+    </script>
+
     <!-- Preconnect to Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
