@@ -2,36 +2,39 @@ export interface Service {
   id: string
   name: string
   description: string
-  useCases: string[]
-  valueProposition: string
+  use_cases: string[]
+  value_proposition: string
   icon: string
   order: number
 }
 
-export interface PortfolioMedia {
-  type: 'image' | 'video' | 'link'
-  url: string
-  alt?: string
-  thumbnail?: string
+export interface PortfolioTestimonial {
+  quote: string
+  author: string
+  position?: string
 }
 
 export interface Portfolio {
   id: string
   title: string
+  category?: string
   client?: string
   description: string
-  challenge: string
-  solution: string
-  outcome: string
   technologies: string[]
-  media: PortfolioMedia[]
-  projectUrl?: string
-  dateCompleted?: string
+  highlights: string[]
+  challenges: string
+  solutions: string
+  results: string
+  images: string[]
+  thumbnail?: string
   featured: boolean
-  order: number
+  testimonial?: PortfolioTestimonial
+  year?: number
+  project_url?: string
+  order?: number
 }
 
-export type BlogCategory = 'sdd' | 'product'
+export type BlogCategory = string
 
 export interface BlogPostSummary {
   id: string
@@ -40,72 +43,70 @@ export interface BlogPostSummary {
   author: string
   category: BlogCategory
   tags: string[]
-  publishedAt: string
-  coverImage?: string
-  readingTime: number
+  published_at: string
+  cover_image?: string
+  reading_time: number
 }
 
 export interface BlogPost extends BlogPostSummary {
   content: string
-  updatedAt?: string
-  isPublished: boolean
+  updated_at?: string
+  is_published: boolean
 }
 
 export interface Video {
   id: string
   title: string
   description: string
-  thumbnail: string
+  youtubeId: string
   duration?: string
-  publishedAt?: string
+  publishedAt: string
+  category?: string
+  tags: string[]
+  thumbnail: string
   order: number
-}
-
-export interface SocialLinks {
-  github?: string
-  linkedin?: string
-  twitter?: string
-  website?: string
 }
 
 export interface TeamMember {
-  id: string
+  id?: string
   name: string
   role: string
-  specialties: string[]
   bio: string
+  skills: string[]
   avatar: string
-  socialLinks: SocialLinks
+  github?: string
+  linkedin?: string
   order: number
 }
 
-export type ProjectStatus = 'active' | 'completed' | 'archived'
-
 export interface SideProject {
-  id: string
+  id?: string
   name: string
   description: string
-  url?: string
-  githubUrl?: string
-  status: ProjectStatus
-  technologies: string[]
+  tech_stack: string[]
+  github_url?: string | null
+  demo_url?: string | null
+  status: 'active' | 'maintenance' | 'completed' | 'archived' | string
   thumbnail?: string
   order: number
 }
 
 export interface ProcessStep {
-  id: string
+  id?: string
   title: string
   description: string
-  icon: string
+  duration?: string
+  details: string[]
+  icon?: string
   order: number
 }
 
 export interface PricingInfo {
-  serviceType: string
+  name: string
+  basePrice: string
+  description: string
+  features: string[]
   priceRange: string
-  unit: string
-  notes?: string
 }
 
 export interface TeamInfo {

@@ -2,7 +2,7 @@
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 
-from ..models.content import BlogCategory, BlogPost
+from ..models.content import BlogPost
 from ..models.response import ApiResponse, PaginatedResponse
 from ..services.content import ContentService, get_content_service
 
@@ -11,7 +11,7 @@ router = APIRouter(tags=["blog"])
 
 @router.get("/blog", response_model=PaginatedResponse[BlogPost])
 async def get_blog_posts(
-    category: BlogCategory | None = None,
+    category: str | None = None,
     tag: str | None = None,
     page: int = Query(1, ge=1),
     page_size: int = Query(10, ge=1, le=50),

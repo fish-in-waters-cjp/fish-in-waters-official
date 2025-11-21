@@ -3,7 +3,7 @@
   import type { Video } from '@/types'
   import YouTubePlayer from './YouTubePlayer.vue'
 
-  const props = defineProps<{
+  const { video } = defineProps<{
     video: Video
   }>()
 

@@ -1,14 +1,7 @@
 <script setup lang="ts">
-  import { computed } from 'vue'
-  import { useThemeStore } from '@/stores/theme'
+  import { useTheme } from '@/composables/useTheme'
 
-  const themeStore = useThemeStore()
-
-  const isDark = computed(() => themeStore.current === 'dark')
-
-  const toggleTheme = () => {
-    themeStore.toggle()
-  }
+  const { isDark, toggleTheme } = useTheme()
 </script>
 
 <template>

@@ -39,11 +39,14 @@
     containerClass?: string
   }
 
-  const props = withDefaults(defineProps<Props>(), {
-    lazy: true,
-    className: '',
-    containerClass: '',
-  })
+  const { src, alt, width, height, lazy, className, containerClass } = withDefaults(
+    defineProps<Props>(),
+    {
+      lazy: true,
+      className: '',
+      containerClass: '',
+    }
+  )
 
   const emit = defineEmits<{
     load: []

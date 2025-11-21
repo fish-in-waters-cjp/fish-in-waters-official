@@ -1,6 +1,6 @@
 """API response models."""
 
-from typing import Generic, TypeVar
+from typing import Generic, List, Optional, TypeVar
 
 from pydantic import BaseModel
 
@@ -11,14 +11,14 @@ class ApiResponse(BaseModel, Generic[T]):
     """Standard API response wrapper."""
 
     success: bool
-    data: T | None = None
-    error: str | None = None
+    data: Optional[T] = None
+    error: Optional[str] = None
 
 
 class PaginatedResponse(BaseModel, Generic[T]):
     """Paginated API response wrapper."""
 
-    items: list[T]
+    items: List[T]
     total: int
     page: int
     page_size: int

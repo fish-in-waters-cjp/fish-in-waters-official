@@ -10,7 +10,6 @@ from typing import Any
 import frontmatter
 
 from ..models.content import (
-    BlogCategory,
     BlogPost,
     Portfolio,
     PricingInfo,
@@ -110,7 +109,7 @@ class ContentService:
     # Blog
     def get_blog_posts(
         self,
-        category: BlogCategory | None = None,
+        category: str | None = None,
         tag: str | None = None,
         page: int = 1,
         page_size: int = 10,
@@ -164,9 +163,7 @@ class ContentService:
         posts, _ = self.get_blog_posts(page_size=1000)
         category_counts: dict[str, int] = {}
         for post in posts:
-            category_counts[post.category.value] = (
-                category_counts.get(post.category.value, 0) + 1
-            )
+            category_counts[post.category] = category_counts.get(post.category, 0) + 1
 
         return [
             {"id": cat, "name": cat.upper(), "count": count}

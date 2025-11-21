@@ -73,7 +73,7 @@
       <h4 class="text-sm font-semibold text-deep-700 dark:text-deep-300 mb-2">適用情境：</h4>
       <ul class="space-y-1">
         <li
-          v-for="useCase in service.useCases"
+          v-for="useCase in service.use_cases"
           :key="useCase"
           class="text-sm text-deep-600 dark:text-deep-400 flex items-start"
         >
@@ -98,7 +98,7 @@
     <!-- Value Proposition -->
     <div class="pt-4 border-t border-deep-200 dark:border-deep-700">
       <p class="text-sm text-ocean-600 dark:text-ocean-400 font-medium">
-        {{ service.valueProposition }}
+        {{ service.value_proposition }}
       </p>
     </div>
   </div>
