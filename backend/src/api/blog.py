@@ -9,14 +9,14 @@ from ..services.content import ContentService, get_content_service
 router = APIRouter(tags=["blog"])
 
 
-@router.get("/blog", response_model=PaginatedResponse[BlogPost])
+@router.get("/blog", response_model=ApiResponse[PaginatedResponse[BlogPost]])
 async def get_blog_posts(
     category: str | None = None,
     tag: str | None = None,
     page: int = Query(1, ge=1),
     page_size: int = Query(10, ge=1, le=50),
     content_service: ContentService = Depends(get_content_service),
-) -> PaginatedResponse[BlogPost]:
+) -> ApiResponse[PaginatedResponse[BlogPost]]:
     """Get blog posts with filtering and pagination.
 
     Args:
@@ -38,12 +38,15 @@ async def get_blog_posts(
 
     total_pages = (total + page_size - 1) // page_size
 
-    return PaginatedResponse(
-        items=posts,
-        total=total,
-        page=page,
-        page_size=page_size,
-        total_pages=total_pages,
+    return ApiResponse(
+        success=True,
+        data=PaginatedResponse(
+            items=posts,
+            total=total,
+            page=page,
+            page_size=page_size,
+            total_pages=total_pages,
+        ),
     )
 
 

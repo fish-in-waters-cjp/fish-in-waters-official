@@ -11,7 +11,7 @@ router = APIRouter(tags=["portfolio"])
 
 @router.get("/portfolio", response_model=ApiResponse[list[Portfolio]])
 async def get_portfolio_list(
-    featured_only: bool = False,
+    featured: bool = False,
     content_service: ContentService = Depends(get_content_service),
 ) -> ApiResponse[list[Portfolio]]:
     """Get portfolio list.
@@ -23,7 +23,7 @@ async def get_portfolio_list(
     Returns:
         API response with list of portfolio items
     """
-    portfolios = content_service.get_portfolio_list(featured_only=featured_only)
+    portfolios = content_service.get_portfolio_list(featured_only=featured)
     return ApiResponse(success=True, data=portfolios)
 
 
