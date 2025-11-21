@@ -162,14 +162,14 @@
 
 ### 任務
 
-- [ ] T054 [US6] 建立部落格文章範例 Markdown 檔案 in backend/content/blog/
-- [ ] T055 [US6] 實作 Markdown 解析服務（含 frontmatter）in backend/src/services/content.py
-- [ ] T056 [US6] 實作部落格 API 端點 GET /api/v1/blog, GET /api/v1/blog/{id}, GET /api/v1/blog/categories, GET /api/v1/blog/tags in backend/src/api/blog.py
-- [ ] T057 [P] [US6] 建立文章卡片元件 BlogCard in frontend/src/components/sections/BlogCard.vue
-- [ ] T058 [P] [US6] 建立分類篩選元件 CategoryFilter in frontend/src/components/sections/CategoryFilter.vue
-- [ ] T059 [US6] 建立部落格列表頁面 BlogPage in frontend/src/pages/BlogPage.vue
-- [ ] T060 [US6] 建立文章詳情頁面 BlogPostPage in frontend/src/pages/BlogPostPage.vue
-- [ ] T061 [US6] 實作 Markdown 渲染（含目錄與返回頂部）in frontend/src/pages/BlogPostPage.vue
+- [x] T054 [US6] 建立部落格文章範例 Markdown 檔案 in backend/content/blog/
+- [x] T055 [US6] 實作 Markdown 解析服務（含 frontmatter）in backend/src/services/content.py
+- [x] T056 [US6] 實作部落格 API 端點 GET /api/v1/blog, GET /api/v1/blog/{id}, GET /api/v1/blog/categories, GET /api/v1/blog/tags in backend/src/api/blog.py
+- [x] T057 [P] [US6] 建立文章卡片元件 BlogCard in frontend/src/components/sections/BlogCard.vue
+- [x] T058 [P] [US6] 建立分類篩選元件 CategoryFilter in frontend/src/components/sections/CategoryFilter.vue
+- [x] T059 [US6] 建立部落格列表頁面 BlogPage in frontend/src/pages/BlogPage.vue
+- [x] T060 [US6] 建立文章詳情頁面 BlogPostPage in frontend/src/pages/BlogPostPage.vue
+- [x] T061 [US6] 實作 Markdown 渲染（含目錄與返回頂部）in frontend/src/pages/BlogPostPage.vue
 
 ---
 
