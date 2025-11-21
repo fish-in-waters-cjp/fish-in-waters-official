@@ -1,0 +1,41 @@
+{
+  "projects": [
+    {
+      "id": "dev-tools",
+      "name": "開發者工具箱",
+      "description": "集合常用開發工具的網頁應用程式，包含 JSON 格式化、Base64 編碼、正則表達式測試等實用功能。",
+      "tech_stack": ["Vue 3", "TypeScript", "TailwindCSS"],
+      "github_url": "https://github.com",
+      "demo_url": "https://example.com",
+      "status": "active",
+      "order": 1
+    },
+    {
+      "name": "API 文件產生器",
+      "description": "自動從 OpenAPI/Swagger 規格生成美觀的 API 文件，支援深色模式與互動式測試。",
+      "tech_stack": ["React", "Next.js", "Markdown"],
+      "github_url": "https://github.com",
+      "demo_url": null,
+      "status": "active",
+      "order": 2
+    },
+    {
+      "name": "Markdown 編輯器",
+      "description": "簡潔優雅的 Markdown 即時預覽編輯器，支援匯出 PDF 與程式碼高亮。",
+      "tech_stack": ["Svelte", "CodeMirror", "marked.js"],
+      "github_url": "https://github.com",
+      "demo_url": "https://example.com",
+      "status": "maintenance",
+      "order": 3
+    },
+    {
+      "name": "專案範本產生器",
+      "description": "快速生成各種專案範本的 CLI 工具，支援 Vue、React、FastAPI 等框架。",
+      "tech_stack": ["Node.js", "Commander.js", "Inquirer"],
+      "github_url": "https://github.com",
+      "demo_url": null,
+      "status": "active",
+      "order": 4
+    }
+  ]
+}

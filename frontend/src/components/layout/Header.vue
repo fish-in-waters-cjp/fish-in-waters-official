@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import { ref } from 'vue'
   import { RouterLink } from 'vue-router'
+  import ThemeToggle from '@/components/common/ThemeToggle.vue'
 
   const isMenuOpen = ref(false)
 
@@ -45,7 +46,7 @@
           <RouterLink to="/contact" class="btn-primary text-sm">
             聯絡我們
           </RouterLink>
-          <!-- Theme toggle will be added here -->
+          <ThemeToggle />
         </div>
 
         <!-- Mobile Menu Button -->

@@ -183,10 +183,10 @@
 
 ### 任務
 
-- [ ] T062 [US7] 建立團隊資料 JSON 檔案 in backend/content/data/team.json
-- [ ] T063 [US7] 實作團隊 API 端點 GET /api/v1/team in backend/src/api/team.py
-- [ ] T064 [P] [US7] 建立團隊成員卡片元件 TeamMemberCard in frontend/src/components/sections/TeamMemberCard.vue
-- [ ] T065 [US7] 建立關於我們頁面 AboutPage in frontend/src/pages/AboutPage.vue
+- [x] T062 [US7] 建立團隊資料 JSON 檔案 in backend/content/data/team.json
+- [x] T063 [US7] 實作團隊 API 端點 GET /api/v1/team in backend/src/api/team.py
+- [x] T064 [P] [US7] 建立團隊成員卡片元件 TeamMemberCard in frontend/src/components/sections/TeamMemberCard.vue
+- [x] T065 [US7] 建立關於我們頁面 AboutPage in frontend/src/pages/AboutPage.vue
 
 ---
 
@@ -200,10 +200,10 @@
 
 ### 任務
 
-- [ ] T066 [US8] 建立 Side Projects 資料 JSON 檔案 in backend/content/data/projects.json
-- [ ] T067 [US8] 實作專案 API 端點 GET /api/v1/projects in backend/src/api/projects.py
-- [ ] T068 [P] [US8] 建立專案卡片元件 ProjectCard in frontend/src/components/sections/ProjectCard.vue
-- [ ] T069 [US8] 建立專案頁面 ProjectsPage in frontend/src/pages/ProjectsPage.vue
+- [x] T066 [US8] 建立 Side Projects 資料 JSON 檔案 in backend/content/data/projects.json
+- [x] T067 [US8] 實作專案 API 端點 GET /api/v1/projects in backend/src/api/projects.py
+- [x] T068 [P] [US8] 建立專案卡片元件 ProjectCard in frontend/src/components/sections/ProjectCard.vue
+- [x] T069 [US8] 建立專案頁面 ProjectsPage in frontend/src/pages/ProjectsPage.vue
 
 ---
 
@@ -217,12 +217,12 @@
 
 ### 任務
 
-- [ ] T070 [US9] 實作系統主題偵測 in frontend/src/composables/useTheme.ts
-- [ ] T071 [US9] 實作 localStorage 主題持久化 in frontend/src/stores/theme.ts
-- [ ] T072 [P] [US9] 建立主題切換按鈕元件 ThemeToggle in frontend/src/components/common/ThemeToggle.vue
-- [ ] T073 [US9] 設定 TailwindCSS dark mode 類別策略 in frontend/tailwind.config.js
-- [ ] T074 [US9] 在 index.html 加入主題初始化 script 避免閃爍 in frontend/index.html
-- [ ] T075 [US9] 整合 ThemeToggle 至 Header in frontend/src/components/layout/Header.vue
+- [x] T070 [US9] 實作系統主題偵測 in frontend/src/composables/useTheme.ts
+- [x] T071 [US9] 實作 localStorage 主題持久化 in frontend/src/stores/theme.ts
+- [x] T072 [P] [US9] 建立主題切換按鈕元件 ThemeToggle in frontend/src/components/common/ThemeToggle.vue
+- [x] T073 [US9] 設定 TailwindCSS dark mode 類別策略 in frontend/tailwind.config.js
+- [x] T074 [US9] 在 index.html 加入主題初始化 script 避免閃爍 in frontend/index.html
+- [x] T075 [US9] 整合 ThemeToggle 至 Header in frontend/src/components/layout/Header.vue
 
 ---
 

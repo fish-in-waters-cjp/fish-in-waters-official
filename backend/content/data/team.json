@@ -1,0 +1,35 @@
+{
+  "story": "混水摸魚是由三位熱愛技術的工程師共同創立的技術服務品牌。我們相信，透過專業的技術能力與貼心的服務態度，能夠協助客戶實現數位願景。我們的名字來自成語「混水摸魚」，象徵在複雜的技術海洋中，靈活應對各種挑戰，為客戶找到最佳解決方案。",
+  "members": [
+    {
+      "name": "張小明",
+      "role": "全端工程師 / 共同創辦人",
+      "bio": "擅長 Vue.js、React 與 Node.js 開發，熱衷於打造流暢的使用者體驗。曾任職於知名科技公司，負責多個大型專案的前端架構設計。",
+      "skills": ["Vue", "React", "TypeScript", "Node.js", "UI/UX"],
+      "avatar": "/images/team/member-1.jpg",
+      "github": "https://github.com",
+      "linkedin": "https://linkedin.com",
+      "order": 1
+    },
+    {
+      "name": "李小華",
+      "role": "後端工程師 / 共同創辦人",
+      "bio": "專精於 Python、FastAPI 與微服務架構，對系統設計與效能優化有深入研究。擁有豐富的雲端部署與 DevOps 經驗。",
+      "skills": ["Python", "FastAPI", "PostgreSQL", "Docker", "AWS"],
+      "avatar": "/images/team/member-2.jpg",
+      "github": "https://github.com",
+      "linkedin": "https://linkedin.com",
+      "order": 2
+    },
+    {
+      "name": "王大明",
+      "role": "AI 工程師 / 共同創辦人",
+      "bio": "專注於機器學習與自然語言處理，熱衷於將 AI 技術應用於實際場景。曾參與多個 AI 專案，從資料分析到模型部署皆有豐富經驗。",
+      "skills": ["Python", "TensorFlow", "PyTorch", "NLP", "Data Science"],
+      "avatar": "/images/team/member-3.jpg",
+      "github": "https://github.com",
+      "linkedin": "https://linkedin.com",
+      "order": 3
+    }
+  ]
+}
